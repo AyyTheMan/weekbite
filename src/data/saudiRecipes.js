@@ -19,7 +19,6 @@ export const SAUDI_RECIPES = [
     strMeal: "Masoub",
     mealType: "Breakfast",
     strCategory: "Breakfast",
-    strArea: "Saudi Arabian (Jeddah)",
     strMealThumb: img("masoub.jpg"),
     ingredients: [
       { name: "Ripe Bananas", measure: "3 large" },
@@ -39,7 +38,6 @@ export const SAUDI_RECIPES = [
     strMeal: "Foul Qilabah",
     mealType: "Breakfast",
     strCategory: "Breakfast",
-    strArea: "Saudi Arabian (Jeddah)",
     strMealThumb: img("foul-qilabah.jpg"),
     ingredients: [
       { name: "Fava Beans (Canned)", measure: "2 cans" },
@@ -65,7 +63,6 @@ export const SAUDI_RECIPES = [
     strMeal: "Chicken Kabsah",
     mealType: "Lunch",
     strCategory: "Lunch",
-    strArea: "Saudi Arabian",
     strMealThumb: img("kabsah.jpg"),
     ingredients: [
       { name: "Whole Chicken", measure: "1 kg, cut into pieces" },
@@ -97,7 +94,6 @@ export const SAUDI_RECIPES = [
     strMeal: "Sayadiyah",
     mealType: "Lunch",
     strCategory: "Lunch",
-    strArea: "Saudi Arabian (Jeddah)",
     strMealThumb: img("sayadiyah.jpg"),
     ingredients: [
       { name: "White Fish Fillets (Hamour)", measure: "800 g" },
@@ -127,7 +123,6 @@ export const SAUDI_RECIPES = [
     strMeal: "Saleeg",
     mealType: "Dinner",
     strCategory: "Dinner",
-    strArea: "Saudi Arabian (Jeddah)",
     strMealThumb: img("saleeg.jpg"),
     ingredients: [
       { name: "Whole Chicken", measure: "1 kg, quartered" },
@@ -153,7 +148,6 @@ export const SAUDI_RECIPES = [
     strMeal: "Mutabbaq",
     mealType: "Dinner",
     strCategory: "Dinner",
-    strArea: "Saudi Arabian (Jeddah)",
     strMealThumb: img("mutabbaq.jpg"),
     ingredients: [
       { name: "Mutabbaq Pastry Sheets", measure: "6 sheets" },

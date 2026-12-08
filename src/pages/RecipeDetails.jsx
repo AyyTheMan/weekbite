@@ -90,7 +90,6 @@ function RecipeDetails({ favorites, onToggleFavorite, onAddToPlan }) {
           <div className="detail-summary">
             <div className="detail-tags">
               {meal.mealType && <span className="pill-tag">{meal.mealType}</span>}
-              {meal.strArea && <span className="pill-tag pill-muted">{meal.strArea}</span>}
             </div>
 
             <h1 className="page-title">{meal.strMeal}</h1>

@@ -148,8 +148,7 @@ export async function searchRecipes(query) {
   const localMatches = SAUDI_RECIPES.filter(
     (meal) =>
       meal.strMeal.toLowerCase().includes(lower) ||
-      meal.mealType.toLowerCase().includes(lower) ||
-      meal.strArea.toLowerCase().includes(lower)
+      meal.mealType.toLowerCase().includes(lower)
   );
 
   // 2. Search TheMealDB live API and remove any banned slop dishes

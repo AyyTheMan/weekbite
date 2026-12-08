@@ -59,7 +59,6 @@ function RecipeCard({ meal, isFavorite, onToggleFavorite, onAddToPlan }) {
         <h3 className="recipe-card-title">
           <Link to={`/recipe/${meal.idMeal}`}>{meal.strMeal}</Link>
         </h3>
-        {meal.strArea && <p className="recipe-origin">{meal.strArea}</p>}
 
         <div className="recipe-card-actions">
           <Link to={`/recipe/${meal.idMeal}`} className="btn btn-outline btn-sm">

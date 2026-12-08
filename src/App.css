@@ -435,11 +435,6 @@
   font-size: 1.1rem;
 }
 
-.recipe-origin {
-  font-size: 0.84rem;
-  color: var(--ink-muted);
-}
-
 .recipe-card-actions {
   display: flex;
   gap: 0.5rem;
