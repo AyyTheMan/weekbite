@@ -36,7 +36,7 @@ export const SAUDI_RECIPES = [
   },
   {
     idMeal: "saudi-foul-qilabah",
-    strMeal: "Hijazi Foul Qilabah",
+    strMeal: "Foul Qilabah",
     mealType: "Breakfast",
     strCategory: "Breakfast",
     strArea: "Saudi Arabian (Jeddah)",
@@ -94,7 +94,7 @@ export const SAUDI_RECIPES = [
   },
   {
     idMeal: "saudi-sayadiyah",
-    strMeal: "Jeddah Sayadiyah",
+    strMeal: "Sayadiyah",
     mealType: "Lunch",
     strCategory: "Lunch",
     strArea: "Saudi Arabian (Jeddah)",
@@ -124,7 +124,7 @@ export const SAUDI_RECIPES = [
   // ===================== DINNER =====================
   {
     idMeal: "saudi-saleeg",
-    strMeal: "Hijazi Saleeg",
+    strMeal: "Saleeg",
     mealType: "Dinner",
     strCategory: "Dinner",
     strArea: "Saudi Arabian (Jeddah)",
@@ -150,7 +150,7 @@ export const SAUDI_RECIPES = [
   },
   {
     idMeal: "saudi-mutabbaq",
-    strMeal: "Hijazi Mutabbaq",
+    strMeal: "Mutabbaq",
     mealType: "Dinner",
     strCategory: "Dinner",
     strArea: "Saudi Arabian (Jeddah)",

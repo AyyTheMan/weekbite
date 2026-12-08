@@ -82,12 +82,22 @@ export function isAllowedMeal(meal) {
   return !BANNED_DISH_NAMES.some((bad) => lower.includes(bad));
 }
 
+// Clean short display names for overly wordy TheMealDB dish titles
+const CLEAN_API_NAMES = {
+  53085: "Chicken & Halloumi Burgers",
+  53218: "Chicken Shawarma",
+  52959: "Baked Salmon",
+  53331: "Oatmeal Pancakes",
+  53076: "Bread Omelette",
+  52819: "Cajun Fish Tacos",
+};
+
 /**
  * Normalizes a meal object from TheMealDB so it always has a clean name and a
  * Breakfast / Lunch / Dinner mealType.
  */
 export function normalizeApiMeal(meal, forcedMealType = "") {
-  let cleanName = (meal.strMeal || "").trim();
+  let cleanName = CLEAN_API_NAMES[meal.idMeal] || (meal.strMeal || "").trim();
   if (cleanName.toLowerCase() === "kabse") {
     cleanName = "Kabsah";
   }
