@@ -9,7 +9,7 @@ import { Link } from "react-router";
 function NotFound() {
   return (
     <main className="container page-section">
-      <section className="empty-state" aria-labelledby="not-found-heading">
+      <section className="status-box" aria-labelledby="not-found-heading">
         <p className="hero-kicker">404</p>
         <h1 id="not-found-heading" className="page-title">
           This page is not on the menu

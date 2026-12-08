@@ -1,5 +1,6 @@
 {
   "name": "weekbite",
+  "homepage": "https://ayytheman.github.io/weekbite",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -7,6 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
@@ -17,6 +19,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "gh-pages": "^6.3.0",
     "vite": "^6.2.0"
   }
 }
