@@ -1,45 +1,114 @@
-# WeekBite — Weekly Meal Planner & Shopping List
+# WeekBite — 3-Meal Weekly Planner & Grocery Receipt
 
-A simple, beginner-friendly React web app built for **CPIT-405** to help university students and busy workers plan **Breakfast, Lunch, and Dinner** across the week and automatically generate a shopping list.
+**Live Application:** https://ayytheman.github.io/weekbite/  
+**GitHub Repository:** https://github.com/AyyTheMan/weekbite  
+**Course:** CPIT-405 — Internet Applications (React Single Page Application)
 
-## Problem & Solution
-- **Problem:** Many students and employees don't know what to cook during the week, so they rely on fast food and buy excess ingredients.
-- **Solution:** WeekBite lets users browse real Breakfast, Lunch, and Dinner dishes (authentic Saudi & Jeddah recipes + live recipes from TheMealDB API), save favorites, assign meals to a 7-day 3-meal planner, and automatically build a grocery checklist.
+---
+
+## Problem Statement & Target Audience
+- **Problem:** Many university students and busy workers do not know what to cook during the week, leading to expensive last-minute fast food orders and buying excess groceries that go to waste.
+- **Target Users:** University students, young professionals, and busy households who want a fast, structured way to organize weekly Breakfast, Lunch, and Dinner meals around their preferred cuisine.
+- **Solution:** **WeekBite** lets users discover real Breakfast, Lunch, and Dinner dishes (authentic Saudi & Jeddah recipes + live dishes fetched from **TheMealDB API**), receive country-based recommendations (`Saudi`, `Egyptian`, `American`), organize a **7×3 Weekly Timetable**, and automatically generate a merged **Grocery Receipt** checklist.
+
+---
 
 ## Key Features
-- **3 Meal Categories:** Filter by `All`, `Breakfast`, `Lunch`, and `Dinner`.
-- **Authentic Saudi & Jeddah Dishes + TheMealDB API:** Includes Masoub, Hijazi Foul Qilabah, Chicken Kabsah, Jeddah Sayadiyah, Hijazi Saleeg, and Hijazi Mutabbaq alongside live dishes fetched from TheMealDB API (with automatic filtering of unwanted dishes).
-- **7-Day × 3-Meal Weekly Planner:** Plan Breakfast, Lunch, and Dinner from Sunday to Saturday with configurable meal limits (`MAX_MEALS_PER_SLOT` and `MAX_MEALS_PER_WEEK` in `src/utils/mealHelpers.js`).
-- **Auto-Generated Shopping List:** Combines duplicate ingredients from all planned meals into a checkable list with custom extra items.
-- **Firebase Auth & Protected Routes:** Email/Password Sign Up & Login via Firebase Authentication, protecting `/favorites`, `/planner`, and `/shopping-list`.
+- **Firebase Authentication & Country Preferences:** Split-screen Login and Registration with custom client-side JavaScript validation (email format, 6+ character password, password match, and required country selection stored via Firebase Auth + `localStorage`).
+- **Protected Routes:** `/favorites`, `/planner`, and `/shopping-list` are guarded by `<ProtectedRoute>` and redirect unauthenticated visitors to `/login`.
+- **Discover Dishes & TheMealDB API Integration:**
+  - Live API fetching via `fetch()` + `async/await` (`lookup.php`, `search.php`, and `random.php` for the **Surprise Me** button) with loading, empty, and error states.
+  - Clean 3-meal filtering (`All`, `Breakfast`, `Lunch`, `Dinner`) and keyboard-accessible search (`Enter` to search, `Escape` to reset).
+  - **Spotlight Tabs:** Toggle between **Recommended (`{Country}`)** personalized picks and the **Most Popular Dishes** ranked leaderboard.
+- **7×3 Weekly Timetable Matrix (`/planner`):**
+  - Semantic HTML `<table>` mapping Sunday–Saturday against Breakfast, Lunch, and Dinner slots with configurable limits (`MAX_MEALS_PER_SLOT` and `MAX_MEALS_PER_WEEK` in `src/utils/mealHelpers.js`).
+  - **Auto-Fill Week:** One-click planner generator that fills empty slots prioritizing the user's chosen country.
+  - **Export & Import JSON:** Download your weekly plan as `weekbite-plan.json` or restore a saved plan anytime.
+- **Auto-Generated Grocery Receipt (`/shopping-list`):**
+  - Automatically combines all ingredients across every planned meal, merges duplicate items case-insensitively, tracks cart completion progress, supports adding/removing extra household items, and offers a one-click **Copy List** button.
+- **Responsive Dark-Sidebar + Light-Workspace UI:** Built with plain semantic HTML5 and modular CSS3 (Flexbox, CSS Grid, CSS custom properties, `@media` queries) with full keyboard focus indicators and image `alt` text.
 
-## Easy Modifications Guide (For Presentation / DR Questions)
-- **Add a new dish:** Open `src/data/saudiRecipes.js`, copy one recipe object, give it a unique `idMeal`, set `mealType` (`"Breakfast"`, `"Lunch"`, or `"Dinner"`), and save.
-- **Change planner meal limits:** Open `src/utils/mealHelpers.js` and edit `MAX_MEALS_PER_SLOT` or `MAX_MEALS_PER_WEEK` at the top of the file.
-- **Change days order or meal categories:** Edit `DAYS_OF_WEEK` or `MEAL_TYPES` in `src/utils/mealHelpers.js`.
-- **Change theme colors:** Edit the CSS variables in `src/index.css`.
-
-## Local Setup & Run
-```bash
-npm install
-npm run dev
-```
-
-## Build & Deploy to GitHub Pages
-1. In `vite.config.js`, set `base: "/your-repo-name/"`.
-2. Add your GitHub Pages domain (`username.github.io`) in Firebase Console → Authentication → Settings → Authorized domains.
-3. Run:
-```bash
-npm run build
-npm run deploy
-```
-
-## Team Members
-- Member 1 — Role
-- Member 2 — Role
-- Member 3 — Role
+---
 
 ## Screenshots
-- Home Page: `![Home](docs/home.png)`
-- Weekly Meal Planner: `![Planner](docs/planner.png)`
-- Shopping List: `![Shopping List](docs/shopping-list.png)`
+
+### Home Workspace & Country Recommendations
+![WeekBite Home Workspace](docs/home.png)
+
+### Discover Dishes Menu
+![WeekBite Horizontal Dish Cards](docs/home-dishes.png)
+
+### Recipe Details & Planner Controls
+![WeekBite Recipe Details](docs/recipe-details.png)
+
+### 7×3 Weekly Timetable Matrix
+![WeekBite Weekly Timetable](docs/planner.png)
+
+### Auto-Generated Grocery Receipt
+![WeekBite Grocery Receipt](docs/shopping-list.png)
+
+### Split-Screen Login & Saved Favorites
+![WeekBite Login](docs/login.png)
+![WeekBite Favorites](docs/favorites.png)
+
+---
+
+## Tech Stack
+- **Frontend:** React 19, Vite 6, JavaScript (ES6+), Semantic HTML5, Plain CSS3
+- **Routing:** React Router v7 (`HashRouter`, `Routes`, `Route`, `Link`, `Navigate`, `useNavigate`, `useParams`, `useLocation`)
+- **Authentication:** Firebase Authentication (Email/Password + `updateProfile`)
+- **External API:** [TheMealDB REST API](https://www.themealdb.com/api.php)
+- **Persistence:** Per-user browser `localStorage` + JSON Export/Import
+- **Deployment:** GitHub Pages (`gh-pages`)
+
+---
+
+## Local Setup & Build Instructions
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/AyyTheMan/weekbite.git
+   cd weekbite
+   ```
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+3. **Start the local development server:**
+   ```bash
+   npm run dev
+   ```
+4. **Create a production build:**
+   ```bash
+   npm run build
+   ```
+5. **Deploy to GitHub Pages:**
+   ```bash
+   npm run deploy
+   ```
+
+---
+
+## Project Structure
+```text
+weekbite/
+├── docs/                       # Live screenshots embedded in README & report
+├── public/images/              # Local dish photos for authentic Saudi recipes
+├── src/
+│   ├── components/             # Navbar (sidebar), RecipeCard, SearchBar, CategoryFilter, ProtectedRoute
+│   ├── contexts/               # AuthContext.jsx (Firebase Auth + userCountry)
+│   ├── data/                   # saudiRecipes.js (easy-to-edit dish list)
+│   ├── pages/                  # Home, RecipeDetails, Favorites, MealPlanner, ShoppingList, Login, Signup, NotFound
+│   ├── utils/                  # mealHelpers.js (API calls, Auto-Fill, Shopping List merger, limits)
+│   ├── App.jsx                 # Global state, routes, localStorage sync
+│   ├── App.css / index.css     # Responsive styles & CSS variables
+│   └── firebase.js             # Firebase app & auth initialization
+└── vite.config.js              # Vite config (base: "/weekbite/")
+```
+
+---
+
+## Team Members
+- **Ayman Khalid** — Frontend Architecture, React Components, GitHub Pages Deployment
+- **Team Member 2** — Country Recommendations, Popularity Leaderboard & Testing
+- **Team Member 3** — UI/UX Design, Documentation & Proposal Prototype
