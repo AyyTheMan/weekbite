@@ -109,6 +109,5 @@ weekbite/
 ---
 
 ## Team Members
-- **Ayman Khalid** — Frontend Architecture, React Components, GitHub Pages Deployment
-- **Team Member 2** — Country Recommendations, Popularity Leaderboard & Testing
-- **Team Member 3** — UI/UX Design, Documentation & Proposal Prototype
+- **Ayman Khalid** — Frontend Architecture, React Components, GitHub Pages Deployment, UI/UX Design
+- **Rakan Abdullah** — Country Recommendations, Popularity Leaderboard & Testing
