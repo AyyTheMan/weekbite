@@ -30,29 +30,6 @@
 
 ---
 
-## Screenshots
-
-### Home Workspace & Country Recommendations
-![WeekBite Home Workspace](docs/home.png)
-
-### Discover Dishes Menu
-![WeekBite Horizontal Dish Cards](docs/home-dishes.png)
-
-### Recipe Details & Planner Controls
-![WeekBite Recipe Details](docs/recipe-details.png)
-
-### 7×3 Weekly Timetable Matrix
-![WeekBite Weekly Timetable](docs/planner.png)
-
-### Auto-Generated Grocery Receipt
-![WeekBite Grocery Receipt](docs/shopping-list.png)
-
-### Split-Screen Login & Saved Favorites
-![WeekBite Login](docs/login.png)
-![WeekBite Favorites](docs/favorites.png)
-
----
-
 ## Tech Stack
 - **Frontend:** React 19, Vite 6, JavaScript (ES6+), Semantic HTML5, Plain CSS3
 - **Routing:** React Router v7 (`HashRouter`, `Routes`, `Route`, `Link`, `Navigate`, `useNavigate`, `useParams`, `useLocation`)
