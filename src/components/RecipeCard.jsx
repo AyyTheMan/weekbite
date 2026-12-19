@@ -1,7 +1,7 @@
 /**
  * File: src/components/RecipeCard.jsx
- * Purpose: Reusable recipe card showing dish image, title, meal type badge,
- *          Favorite button, and Day + Meal (Breakfast/Lunch/Dinner) planner selector.
+ * Purpose: Compact horizontal menu-row dish card (photo on left, info + quick
+ *          Day/Meal planner controls on right).
  * Props: meal, isFavorite, onToggleFavorite, onAddToPlan
  */
 
@@ -42,36 +42,40 @@ function RecipeCard({ meal, isFavorite, onToggleFavorite, onAddToPlan }) {
   }
 
   return (
-    <article className="recipe-card">
-      <div className="recipe-card-media">
-        <Link to={`/recipe/${meal.idMeal}`}>
-          <img
-            src={meal.strMealThumb}
-            alt={meal.strMeal}
-            className="recipe-card-image"
-            loading="lazy"
-          />
-        </Link>
-        {meal.mealType && <span className="category-badge">{meal.mealType}</span>}
-      </div>
+    <article className="recipe-row-card">
+      <Link to={`/recipe/${meal.idMeal}`} className="recipe-row-thumb-link">
+        <img
+          src={meal.strMealThumb}
+          alt={meal.strMeal}
+          className="recipe-row-thumb"
+          loading="lazy"
+        />
+      </Link>
 
-      <div className="recipe-card-body">
+      <div className="recipe-row-content">
+        <div className="recipe-row-top">
+          <div className="recipe-row-meta">
+            {meal.mealType && (
+              <span className={`meal-chip chip-${meal.mealType.toLowerCase()}`}>
+                {meal.mealType}
+              </span>
+            )}
+            {meal.strArea && <span className="origin-chip">{meal.strArea}</span>}
+          </div>
+
+          <button
+            type="button"
+            className={`fav-toggle ${isFavorite ? "is-saved" : ""}`}
+            onClick={handleFavoriteClick}
+            aria-label={isFavorite ? `Remove ${meal.strMeal} from favorites` : `Save ${meal.strMeal} to favorites`}
+          >
+            {isFavorite ? "Saved" : "Save"}
+          </button>
+        </div>
+
         <h3 className="recipe-card-title">
           <Link to={`/recipe/${meal.idMeal}`}>{meal.strMeal}</Link>
         </h3>
-
-        <div className="recipe-card-actions">
-          <Link to={`/recipe/${meal.idMeal}`} className="btn btn-outline btn-sm">
-            View Recipe
-          </Link>
-          <button
-            type="button"
-            className={`btn btn-sm ${isFavorite ? "btn-saved" : "btn-ghost"}`}
-            onClick={handleFavoriteClick}
-          >
-            {isFavorite ? "Saved" : "Favorite"}
-          </button>
-        </div>
 
         <div className="recipe-card-planner">
           <select
@@ -84,7 +88,7 @@ function RecipeCard({ meal, isFavorite, onToggleFavorite, onAddToPlan }) {
             }}
           >
             {DAYS_OF_WEEK.map((d) => (
-              <option key={d} value={d}>{d}</option>
+              <option key={d} value={d}>{d.slice(0, 3)}</option>
             ))}
           </select>
 
@@ -104,15 +108,20 @@ function RecipeCard({ meal, isFavorite, onToggleFavorite, onAddToPlan }) {
 
           <button
             type="button"
-            className="btn btn-secondary btn-sm"
+            className="btn btn-primary btn-sm"
             onClick={handleAddClick}
             disabled={adding}
           >
-            {adding ? "..." : "Add"}
+            {adding ? "..." : "+ Plan"}
           </button>
         </div>
 
-        {feedback && <p className="card-feedback" role="status">{feedback}</p>}
+        <div className="recipe-row-bottom">
+          <Link to={`/recipe/${meal.idMeal}`} className="text-link small-link">
+            Ingredients &amp; steps &rarr;
+          </Link>
+          {feedback && <span className="card-feedback" role="status">{feedback}</span>}
+        </div>
       </div>
     </article>
   );

@@ -1,6 +1,7 @@
 /**
  * File: src/pages/Login.jsx
- * Purpose: Email/password login page with custom JS validation and Firebase Auth.
+ * Purpose: Split-screen email/password login page with custom JS validation
+ *          and Firebase Auth.
  */
 
 import { useState } from "react";
@@ -51,48 +52,60 @@ function Login() {
   }
 
   return (
-    <main className="container page-section auth-page">
-      <section className="auth-card">
-        <h1 className="page-title">Log in</h1>
-        <p className="page-subtitle">Access your favorites, meal planner, and shopping list.</p>
+    <main className="workspace-container page-section auth-page">
+      <section className="auth-split">
+        <div className="auth-aside">
+          <p className="auth-aside-kicker mono-num">WEEKBITE WORKSPACE</p>
+          <h2>Welcome back to your weekly kitchen plan.</h2>
+          <ul className="auth-perks">
+            <li>7&times;3 Breakfast, Lunch &amp; Dinner timetable</li>
+            <li>Personalized dish picks by your country</li>
+            <li>Auto-merged supermarket grocery receipt</li>
+          </ul>
+        </div>
 
-        {authError && <div className="alert-error" role="alert">{authError}</div>}
+        <div className="auth-panel">
+          <h1 className="page-title">Log in</h1>
+          <p className="page-subtitle">Sign in to open your saved timetable and receipt.</p>
 
-        <form className="auth-form" onSubmit={handleSubmit} noValidate>
-          <div className="form-group">
-            <label htmlFor="login-email" className="form-label">Email</label>
-            <input
-              id="login-email"
-              type="email"
-              className="form-input"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@university.edu"
-            />
-            {errors.email && <p className="field-error" role="alert">{errors.email}</p>}
-          </div>
+          {authError && <div className="alert-error" role="alert">{authError}</div>}
 
-          <div className="form-group">
-            <label htmlFor="login-password" className="form-label">Password</label>
-            <input
-              id="login-password"
-              type="password"
-              className="form-input"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="At least 6 characters"
-            />
-            {errors.password && <p className="field-error" role="alert">{errors.password}</p>}
-          </div>
+          <form className="auth-form" onSubmit={handleSubmit} noValidate>
+            <div className="form-group">
+              <label htmlFor="login-email" className="form-label">Email</label>
+              <input
+                id="login-email"
+                type="email"
+                className="form-input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@university.edu"
+              />
+              {errors.email && <p className="field-error" role="alert">{errors.email}</p>}
+            </div>
 
-          <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
-            {submitting ? "Logging in..." : "Log in"}
-          </button>
-        </form>
+            <div className="form-group">
+              <label htmlFor="login-password" className="form-label">Password</label>
+              <input
+                id="login-password"
+                type="password"
+                className="form-input"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="At least 6 characters"
+              />
+              {errors.password && <p className="field-error" role="alert">{errors.password}</p>}
+            </div>
 
-        <p className="auth-footer">
-          No account yet? <Link to="/signup" className="text-link">Sign up</Link>
-        </p>
+            <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
+              {submitting ? "Logging in..." : "Log in"}
+            </button>
+          </form>
+
+          <p className="auth-footer">
+            No account yet? <Link to="/signup" className="text-link">Create one</Link>
+          </p>
+        </div>
       </section>
     </main>
   );

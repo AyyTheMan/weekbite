@@ -48,7 +48,7 @@ function RecipeDetails({ favorites, onToggleFavorite, onAddToPlan }) {
 
   if (loading) {
     return (
-      <main className="container page-section">
+      <main className="workspace-container page-section">
         <div className="status-box">Loading recipe...</div>
       </main>
     );
@@ -56,7 +56,7 @@ function RecipeDetails({ favorites, onToggleFavorite, onAddToPlan }) {
 
   if (error || !meal) {
     return (
-      <main className="container page-section">
+      <main className="workspace-container page-section">
         <div className="status-box status-error">
           <p>{error || "Recipe not found."}</p>
           <Link to="/" className="btn btn-outline btn-sm">Back to Home</Link>
@@ -80,7 +80,7 @@ function RecipeDetails({ favorites, onToggleFavorite, onAddToPlan }) {
   }
 
   return (
-    <main className="container page-section">
+    <main className="workspace-container page-section">
       <Link to="/" className="back-link">&larr; Back to recipes</Link>
 
       <article className="detail-card-shell">
@@ -90,6 +90,7 @@ function RecipeDetails({ favorites, onToggleFavorite, onAddToPlan }) {
           <div className="detail-summary">
             <div className="detail-tags">
               {meal.mealType && <span className="pill-tag">{meal.mealType}</span>}
+              {meal.strArea && <span className="pill-tag pill-muted">{meal.strArea}</span>}
             </div>
 
             <h1 className="page-title">{meal.strMeal}</h1>

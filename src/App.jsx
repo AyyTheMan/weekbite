@@ -1,7 +1,8 @@
 /**
  * File: src/App.jsx
  * Purpose: Main app component with routes, Firebase AuthProvider, shared state
- *          (favorites, 3-meal weekly plan, shopping list), and localStorage saving.
+ *          (favorites, 3-meal weekly plan, shopping list), Auto-Fill, Import/Export,
+ *          and localStorage saving.
  */
 
 import { useState, useEffect } from "react";
@@ -23,8 +24,11 @@ import {
   createEmptyWeeklyPlan,
   normalizeWeeklyPlan,
   countPlannedMeals,
+  getPopularDishes,
   extractIngredients,
   fetchRecipeById,
+  fetchAllRecipes,
+  autoFillWeeklyPlan,
 } from "./utils/mealHelpers";
 import "./App.css";
 
@@ -39,7 +43,7 @@ function loadJSON(key, fallback) {
 }
 
 function AppContent() {
-  const { user } = useAuth();
+  const { user, userCountry } = useAuth();
 
   const [favorites, setFavorites] = useState([]);
   const [weeklyPlan, setWeeklyPlan] = useState(createEmptyWeeklyPlan);
@@ -94,7 +98,6 @@ function AppContent() {
       return { ok: false, message: `Already in ${day} ${slot}.` };
     }
 
-    // Check slot limit (change MAX_MEALS_PER_SLOT in mealHelpers.js)
     if (slotMeals.length >= MAX_MEALS_PER_SLOT) {
       return {
         ok: false,
@@ -102,7 +105,6 @@ function AppContent() {
       };
     }
 
-    // Check weekly limit (change MAX_MEALS_PER_WEEK in mealHelpers.js)
     if (countPlannedMeals(weeklyPlan) >= MAX_MEALS_PER_WEEK) {
       return {
         ok: false,
@@ -110,7 +112,6 @@ function AppContent() {
       };
     }
 
-    // Make sure full ingredients are present before saving to planner
     let fullMeal = meal;
     if (extractIngredients(meal).length === 0) {
       const fetched = await fetchRecipeById(meal.idMeal);
@@ -128,7 +129,6 @@ function AppContent() {
     return { ok: true, message: `Added to ${day} ${slot}!` };
   }
 
-  // Remove a single recipe from a Day + Meal Slot
   function handleRemoveFromPlan(day, slot, mealId) {
     setWeeklyPlan((prev) => ({
       ...prev,
@@ -141,6 +141,17 @@ function AppContent() {
 
   function handleClearWeek() {
     setWeeklyPlan(createEmptyWeeklyPlan());
+  }
+
+  // Auto-fill empty weekly slots prioritizing the user's chosen country
+  async function handleAutoFillWeek() {
+    const recipes = await fetchAllRecipes();
+    setWeeklyPlan((prev) => autoFillWeeklyPlan(prev, recipes, userCountry));
+  }
+
+  // Replace weekly plan from an imported JSON backup file
+  function handleImportPlan(parsedPlan) {
+    setWeeklyPlan(normalizeWeeklyPlan(parsedPlan));
   }
 
   function handleToggleChecked(key) {
@@ -156,86 +167,96 @@ function AppContent() {
   }
 
   const plannedCount = countPlannedMeals(weeklyPlan);
+  const popularStats = getPopularDishes(
+    user && loadedUid === user.uid ? user.uid : null,
+    user && loadedUid === user.uid ? weeklyPlan : null,
+    5
+  );
 
   return (
     <div className="app-shell">
       <Navbar favoritesCount={favorites.length} plannedCount={plannedCount} />
 
-      <div className="app-body">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <Home
-                favorites={favorites}
-                onToggleFavorite={handleToggleFavorite}
-                onAddToPlan={handleAddToPlan}
-              />
-            }
-          />
-          <Route
-            path="/recipe/:id"
-            element={
-              <RecipeDetails
-                favorites={favorites}
-                onToggleFavorite={handleToggleFavorite}
-                onAddToPlan={handleAddToPlan}
-              />
-            }
-          />
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-
-          <Route
-            path="/favorites"
-            element={
-              <ProtectedRoute>
-                <Favorites
+      <div className="app-workspace">
+        <div className="app-body">
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Home
+                  favorites={favorites}
+                  popularStats={popularStats}
+                  onToggleFavorite={handleToggleFavorite}
+                  onAddToPlan={handleAddToPlan}
+                />
+              }
+            />
+            <Route
+              path="/recipe/:id"
+              element={
+                <RecipeDetails
                   favorites={favorites}
                   onToggleFavorite={handleToggleFavorite}
                   onAddToPlan={handleAddToPlan}
                 />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/planner"
-            element={
-              <ProtectedRoute>
-                <MealPlanner
-                  weeklyPlan={weeklyPlan}
-                  onRemoveFromPlan={handleRemoveFromPlan}
-                  onClearWeek={handleClearWeek}
-                />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/shopping-list"
-            element={
-              <ProtectedRoute>
-                <ShoppingList
-                  weeklyPlan={weeklyPlan}
-                  checkedItems={checkedItems}
-                  customItems={customItems}
-                  onToggleChecked={handleToggleChecked}
-                  onAddCustomItem={handleAddCustomItem}
-                  onRemoveCustomItem={handleRemoveCustomItem}
-                  onClearChecked={() => setCheckedItems({})}
-                />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </div>
+              }
+            />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
 
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <strong>WeekBite</strong>
-          <span>Weekly meal planner for students &amp; busy weeks. Recipes powered by TheMealDB &amp; authentic Hijazi dishes.</span>
+            <Route
+              path="/favorites"
+              element={
+                <ProtectedRoute>
+                  <Favorites
+                    favorites={favorites}
+                    onToggleFavorite={handleToggleFavorite}
+                    onAddToPlan={handleAddToPlan}
+                  />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/planner"
+              element={
+                <ProtectedRoute>
+                  <MealPlanner
+                    weeklyPlan={weeklyPlan}
+                    onRemoveFromPlan={handleRemoveFromPlan}
+                    onClearWeek={handleClearWeek}
+                    onAutoFillWeek={handleAutoFillWeek}
+                    onImportPlan={handleImportPlan}
+                  />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/shopping-list"
+              element={
+                <ProtectedRoute>
+                  <ShoppingList
+                    weeklyPlan={weeklyPlan}
+                    checkedItems={checkedItems}
+                    customItems={customItems}
+                    onToggleChecked={handleToggleChecked}
+                    onAddCustomItem={handleAddCustomItem}
+                    onRemoveCustomItem={handleRemoveCustomItem}
+                    onClearChecked={() => setCheckedItems({})}
+                  />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </div>
-      </footer>
+
+        <footer className="site-footer">
+          <div className="workspace-container footer-inner">
+            <strong>WeekBite</strong>
+            <span>3-Meal Weekly Planner &amp; Grocery Receipt &bull; Powered by TheMealDB</span>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }

@@ -14,7 +14,7 @@ function ProtectedRoute({ children }) {
 
   if (loading) {
     return (
-      <main className="container page-section">
+      <main className="workspace-container page-section">
         <div className="status-box" role="status">
           <p>Checking your account...</p>
         </div>
